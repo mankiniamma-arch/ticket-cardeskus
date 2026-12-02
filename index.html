@@ -3,367 +3,456 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CarDesk US — AI Parking &amp; Camera Ticket Appeal Assistant (All 50 States + D.C.)</title>
-  <meta name="description" content="Contest unfair US parking, street sweeping, and speed or red-light camera tickets in minutes. Check dismissal odds free in 30 seconds or generate a custom city-ready appeal packet." />
+  <title>CarDesk US — Beat Unfair U.S. Parking &amp; Camera Tickets (All 50 States + D.C.)</title>
+  <meta name="description" content="Audit U.S. parking, street sweeping, and speed or red-light camera tickets in 30 seconds. Check dismissal odds free or generate a custom city-ready appeal packet across all 50 states + D.C." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://ticket.cardeskus.com/" />
-  <meta name="theme-color" content="#060b19" />
+  <meta name="theme-color" content="#050814" />
+
+  <!-- Unified CarDesk US Neon Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050814'/%3E%3Cpath d='M14 38l5-13c1.5-3.5 4.5-5 8.5-5h9c4 0 7 1.5 8.5 5l5 13v9a3 3 0 01-3 3h-3a3 3 0 01-3-3v-2H23v2a3 3 0 01-3 3h-3a3 3 0 01-3-3v-9z' fill='none' stroke='%2300f0ff' stroke-width='3.5'/%3E%3Ccircle cx='21' cy='38' r='3.5' fill='%23ff2a85'/%3E%3Ccircle cx='43' cy='38' r='3.5' fill='%23ff2a85'/%3E%3C/svg%3E" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CarDesk US" />
-  <meta property="og:title" content="CarDesk US — AI Parking & Camera Ticket Appeal Assistant" />
-  <meta property="og:description" content="Audit citation errors, check your 7–30 day city deadline, and generate a complete self-help ticket appeal packet across all 50 US states + D.C." />
+  <meta property="og:title" content="CarDesk US — Beat Unfair U.S. Parking & Camera Tickets" />
+  <meta property="og:description" content="Free 30-second dismissal check + AI citation error audit, custom appeal letter, and step-by-step municipal filing playbook for all 50 U.S. states + D.C." />
   <meta property="og:url" content="https://ticket.cardeskus.com/" />
+
+  <!-- Structured Data for Googlebot Indexing -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "CarDesk US — Ticket AI Appeal Assistant",
+    "url": "https://ticket.cardeskus.com/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web, iOS, Android",
+    "areaServed": "US",
+    "offers": [
+      { "@type": "Offer", "name": "Free 30-Second Dismissal Checker", "price": "0", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "1-Ticket Appeal Pack", "price": "9.99", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "3-Ticket Bundle Pass", "price": "14.99", "priceCurrency": "USD" }
+    ],
+    "publisher": {
+      "@type": "Organization",
+      "name": "MANKINIAMMA TECHNOLOGIES PRIVATE LIMITED",
+      "url": "https://www.cardeskus.com/"
+    }
+  }
+  </script>
 
   <link rel="manifest" href="./manifest.json" />
   <link rel="stylesheet" href="./styles.css" />
 
   <style>
     :root {
-      --bg-main: #060b19;
-      --bg-card: #0c1428;
-      --bg-input: #091022;
-      --border-subtle: rgba(56, 189, 248, 0.22);
-      --border-strong: rgba(56, 189, 248, 0.45);
-      --cyan: #38bdf8;
-      --magenta: #e879f9;
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --success: #22c55e;
+      --bg-void: #050814;
+      --bg-panel: rgba(11, 17, 34, 0.88);
+      --bg-field: #070c1c;
+      --cyan: #00f0ff;
+      --magenta: #ff2a85;
+      --violet: #a855f7;
+      --border-dim: rgba(0, 240, 255, 0.18);
+      --border-glow: rgba(0, 240, 255, 0.48);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --green: #10b981;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      background: radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.12), transparent 35%),
-                  radial-gradient(circle at 85% 15%, rgba(232, 121, 249, 0.12), transparent 35%),
-                  var(--bg-main);
-      color: var(--text-primary);
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(0, 240, 255, 0.13) 0%, transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(255, 42, 133, 0.13) 0%, transparent 38%),
+        linear-gradient(rgba(0, 240, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+      color: var(--text-main);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       line-height: 1.55;
       min-height: 100vh;
     }
     .hidden { display: none !important; }
-    .container { max-width: 1140px; margin: 0 auto; padding: 0 18px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 
-    /* Top Header */
-    .topbar {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(6, 11, 25, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-subtle);
+    /* Blinking Headlight Animation */
+    @keyframes cdHeadlightPulse {
+      0%, 100% { opacity: 1; filter: drop-shadow(0 0 6px #ff2a85); }
+      50% { opacity: 0.35; filter: none; }
     }
-    .topbar-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 14px 18px; max-width: 1140px; margin: 0 auto; gap: 12px; flex-wrap: wrap;
+    .cd-headlight { animation: cdHeadlightPulse 1.7s infinite ease-in-out; }
+
+    /* Top Navbar (Matches cardeskus.com Ecosystem) */
+    .cd-nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(5, 8, 20, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-dim);
     }
-    .brand {
-      display: flex; align-items: center; gap: 10px;
-      text-decoration: none; color: var(--text-primary); font-weight: 800; font-size: 19px;
+    .cd-nav-inner {
+      max-width: 1180px; margin: 0 auto; padding: 13px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
     }
-    .brand span.accent {
+    .cd-brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--text-main); font-weight: 800; font-size: 19px; letter-spacing: -0.02em;
+    }
+    .cd-brand-us {
       background: linear-gradient(90deg, var(--cyan), var(--magenta));
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .nav-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .nav-links a {
-      color: var(--text-secondary); text-decoration: none; font-size: 13.5px; font-weight: 600;
+    .cd-nav-links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .cd-nav-links a {
+      color: var(--text-muted); text-decoration: none; font-size: 13.5px; font-weight: 600; transition: color 0.15s;
     }
-    .nav-links a:hover { color: var(--cyan); }
-    .nav-cta {
-      padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
-      background: rgba(56, 189, 248, 0.14); color: var(--cyan) !important;
-      border: 1px solid var(--border-strong); cursor: pointer;
+    .cd-nav-links a:hover { color: var(--cyan); }
+    .cd-nav-pill {
+      padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      color: var(--cyan) !important; background: rgba(0, 240, 255, 0.09);
+      border: 1px solid var(--border-glow); cursor: pointer; text-decoration: none;
     }
 
-    /* Hero */
-    .hero { padding: 48px 0 34px; text-align: center; }
-    .hero-badge {
-      display: inline-block; padding: 6px 14px; border-radius: 999px;
-      font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--cyan); background: rgba(56, 189, 248, 0.12);
-      border: 1px solid var(--border-strong); margin-bottom: 16px;
+    /* 2-Second Crystal Clear Hero */
+    .cd-hero { padding: 44px 0 28px; text-align: center; }
+    .cd-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 15px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--cyan); background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.35); margin-bottom: 16px;
     }
-    .hero h1 {
-      font-size: clamp(28px, 4.5vw, 46px); font-weight: 800; line-height: 1.15;
-      max-width: 820px; margin: 0 auto 14px;
+    .cd-kicker-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .cd-hero h1 {
+      font-size: clamp(30px, 4.8vw, 52px); font-weight: 800; line-height: 1.12;
+      letter-spacing: -0.025em; max-width: 840px; margin: 0 auto 14px;
     }
-    .hero h1 .grad {
-      background: linear-gradient(90deg, var(--cyan), var(--magenta));
+    .cd-grad-text {
+      background: linear-gradient(90deg, var(--cyan) 0%, #818cf8 50%, var(--magenta) 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .hero p {
-      color: var(--text-secondary); max-width: 680px; margin: 0 auto 24px; font-size: 16px;
+    .cd-hero-sub {
+      color: var(--text-muted); font-size: 16.5px; max-width: 680px; margin: 0 auto 20px;
     }
-    .hero-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    .btn-primary {
-      background: linear-gradient(90deg, #0ea5e9, #d946ef);
-      color: #ffffff; border: none; padding: 13px 22px; border-radius: 12px;
-      font-size: 15px; font-weight: 700; cursor: pointer; text-decoration: none;
+    .cd-trust-pills {
+      display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 24px;
+    }
+    .cd-trust-pill {
+      font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px;
+      background: rgba(11, 17, 34, 0.9); border: 1px solid var(--border-dim); color: #cbd5e1;
+    }
+    .cd-trust-pill i { color: var(--cyan); font-style: normal; margin-right: 4px; }
+    .cd-hero-cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+    /* Buttons */
+    .btn-vice {
+      background: linear-gradient(90deg, #00d2ff 0%, #c026d3 100%);
+      color: #ffffff; border: none; border-radius: 12px; padding: 13px 24px;
+      font-size: 15px; font-weight: 800; cursor: pointer; text-decoration: none;
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.28);
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.25); transition: transform 0.16s, box-shadow 0.16s;
     }
-    .btn-primary:hover { opacity: 0.94; transform: translateY(-1px); }
-    .btn-secondary {
-      background: var(--bg-card); color: var(--text-primary);
-      border: 1px solid var(--border-strong); padding: 12px 20px; border-radius: 12px;
+    .btn-vice:hover { transform: translateY(-1px); box-shadow: 0 0 30px rgba(255, 42, 133, 0.4); }
+    .btn-glass {
+      background: rgba(11, 17, 34, 0.92); color: var(--text-main);
+      border: 1px solid var(--border-glow); border-radius: 12px; padding: 12px 20px;
       font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none;
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: border-color 0.16s, background 0.16s;
     }
-    .btn-secondary:hover { border-color: var(--magenta); }
+    .btn-glass:hover { border-color: var(--magenta); background: rgba(255, 42, 133, 0.08); }
 
-    /* Builder Workspace */
-    .workspace {
-      display: grid; grid-template-columns: 1.55fr 1fr; gap: 22px;
-      margin: 24px 0 42px; align-items: start;
+    /* Command Center Grid */
+    .cd-grid {
+      display: grid; grid-template-columns: 1.5fr 1fr; gap: 22px;
+      margin: 22px 0 44px; align-items: start;
     }
-    @media (max-width: 900px) { .workspace { grid-template-columns: 1fr; } }
-    .card {
-      background: var(--bg-card); border: 1px solid var(--border-subtle);
-      border-radius: 18px; padding: 22px;
+    @media (max-width: 920px) { .cd-grid { grid-template-columns: 1fr; } }
+
+    .cd-panel {
+      background: var(--bg-panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-dim);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
     }
-    .card h2 { font-size: 20px; margin-bottom: 6px; }
-    .card-sub { color: var(--text-secondary); font-size: 13.5px; margin-bottom: 18px; }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
-    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-    .form-group label { font-size: 13px; font-weight: 600; color: #cbd5e1; }
+    .cd-panel-sticky { position: sticky; top: 82px; border-color: rgba(255, 42, 133, 0.35); }
+    .cd-step-tag {
+      display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.09em;
+      color: var(--magenta); text-transform: uppercase; margin-bottom: 4px;
+    }
+    .cd-panel h2 { font-size: 21px; font-weight: 800; margin-bottom: 6px; }
+    .cd-panel-desc { font-size: 13.5px; color: var(--text-muted); margin-bottom: 18px; }
+
+    /* Form Controls */
+    .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 600px) { .f-row { grid-template-columns: 1fr; } }
+    .f-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 15px; }
+    .f-group label { font-size: 12.5px; font-weight: 700; color: #cbd5e1; }
     input, select, textarea {
-      width: 100%; background: var(--bg-input); color: var(--text-primary);
-      border: 1px solid var(--border-subtle); border-radius: 10px;
-      padding: 11px 12px; font-size: 14px; font-family: inherit;
+      width: 100%; background: var(--bg-field); color: var(--text-main);
+      border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 10px;
+      padding: 11px 13px; font-size: 14px; font-family: inherit; transition: border-color 0.15s, box-shadow 0.15s;
     }
     input:focus, select:focus, textarea:focus {
-      outline: none; border-color: var(--cyan);
+      outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.12);
     }
 
-    /* Pills */
-    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    /* Violation Pills */
+    .pill-group { display: flex; flex-wrap: wrap; gap: 8px; }
     .type-pill {
-      background: var(--bg-input); color: var(--text-secondary);
-      border: 1px solid var(--border-subtle); border-radius: 999px;
-      padding: 7px 13px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+      background: var(--bg-field); color: var(--text-muted);
+      border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 999px;
+      padding: 7px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer; transition: all 0.15s;
     }
+    .type-pill:hover { border-color: var(--cyan); color: var(--text-main); }
     .type-pill.active {
-      background: rgba(56, 189, 248, 0.16); color: var(--cyan);
-      border-color: var(--cyan);
+      background: linear-gradient(90deg, rgba(0, 240, 255, 0.18), rgba(255, 42, 133, 0.16));
+      color: var(--cyan); border-color: var(--cyan); box-shadow: 0 0 12px rgba(0, 240, 255, 0.18);
     }
 
-    /* State Insight Box */
-    .insight-box {
-      background: rgba(56, 189, 248, 0.08); border: 1px solid var(--border-strong);
+    /* State Intel Box */
+    .intel-card {
+      background: rgba(0, 240, 255, 0.06); border: 1px solid var(--border-glow);
       border-radius: 12px; padding: 14px; margin-bottom: 16px;
     }
-    .insight-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
-    .insight-pills span {
+    .intel-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+    .intel-badges span {
       font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-      background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border-subtle); color: var(--cyan);
+      background: #050814; border: 1px solid var(--border-dim); color: var(--cyan);
     }
 
-    /* Upload Zone */
-    .upload-zone {
-      border: 1.5px dashed var(--border-strong); border-radius: 12px;
-      padding: 16px; text-align: center; cursor: pointer; background: rgba(9, 16, 34, 0.7);
-      margin-bottom: 14px;
+    /* Upload Dropzone */
+    .upload-box {
+      border: 1.5px dashed var(--border-glow); border-radius: 12px;
+      padding: 16px; text-align: center; cursor: pointer; background: rgba(7, 12, 28, 0.75);
+      transition: border-color 0.15s, background 0.15s;
     }
-    .upload-zone.dragover { border-color: var(--magenta); background: rgba(232, 121, 249, 0.08); }
-    .photo-preview {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; margin-top: 10px; padding: 8px 10px;
-      background: rgba(15, 23, 42, 0.9); border-radius: 8px;
+    .upload-box:hover, .upload-box.dragover {
+      border-color: var(--magenta); background: rgba(255, 42, 133, 0.07);
     }
-    .photo-preview img { width: 44px; height: 44px; object-fit: cover; border-radius: 6px; }
+    .photo-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-top: 10px; padding: 8px 12px; background: #050814; border-radius: 8px;
+      border: 1px solid var(--border-dim);
+    }
+    .photo-bar img { width: 42px; height: 42px; object-fit: cover; border-radius: 6px; }
 
-    /* Addon Cards */
-    .addons-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-    @media (max-width: 600px) { .addons-grid { grid-template-columns: 1fr; } }
+    /* Included Add-on Modules */
+    .modules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 600px) { .modules-grid { grid-template-columns: 1fr; } }
     .addon-card {
       display: flex; align-items: flex-start; gap: 9px; padding: 10px 12px;
-      background: var(--bg-input); border: 1px solid var(--border-subtle);
-      border-radius: 10px; cursor: pointer; font-size: 12.5px;
+      background: var(--bg-field); border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px; cursor: pointer; font-size: 12.5px; color: var(--text-muted);
     }
-    .addon-card.selected { border-color: var(--cyan); background: rgba(56, 189, 248, 0.08); }
-    .addon-card input { width: auto; margin-top: 3px; }
+    .addon-card strong { color: var(--text-main); }
+    .addon-card.selected { border-color: var(--cyan); background: rgba(0, 240, 255, 0.07); }
+    .addon-card input { width: auto; margin-top: 3px; accent-color: var(--cyan); }
 
-    /* Readiness & Summary */
-    .meter-wrap { margin-bottom: 16px; }
-    .meter-head { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; }
-    .meter-track { height: 8px; background: #1e293b; border-radius: 999px; overflow: hidden; }
-    .meter-fill { height: 100%; width: 20%; background: linear-gradient(90deg, var(--cyan), var(--magenta)); transition: width 0.25s; }
+    /* Readiness & Pack Cards */
+    .meter-box { margin-bottom: 16px; }
+    .meter-top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; }
+    .meter-rail { height: 8px; background: #1e293b; border-radius: 999px; overflow: hidden; }
+    .meter-bar { height: 100%; width: 20%; background: linear-gradient(90deg, var(--cyan), var(--magenta)); transition: width 0.25s; }
 
-    .pack-switcher { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .pack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .pack-option {
-      background: var(--bg-input); border: 1px solid var(--border-subtle);
-      border-radius: 12px; padding: 12px; text-align: left; color: var(--text-primary); cursor: pointer;
+      background: var(--bg-field); border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 12px; padding: 12px; text-align: left; color: var(--text-main); cursor: pointer;
     }
-    .pack-option.active { border-color: var(--magenta); background: rgba(232, 121, 249, 0.1); }
+    .pack-option.active {
+      border-color: var(--magenta); background: rgba(255, 42, 133, 0.1);
+      box-shadow: 0 0 16px rgba(255, 42, 133, 0.18);
+    }
     .pack-option strong { display: block; font-size: 14px; }
-    .pack-option span { font-size: 12px; color: var(--text-secondary); }
+    .pack-option span { font-size: 12px; color: var(--text-muted); }
 
-    .precheck-box {
-      background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.4);
+    .price-banner {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 14px; background: var(--bg-field); border: 1px solid var(--border-dim);
+      border-radius: 10px; margin-bottom: 12px;
+    }
+    .precheck-panel {
+      background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.45);
       border-radius: 12px; padding: 12px; font-size: 13px; margin: 12px 0;
     }
-    .credit-badge {
-      display: inline-block; background: rgba(34, 197, 94, 0.18); color: #4ade80;
-      border: 1px solid rgba(34, 197, 94, 0.45); padding: 4px 10px;
+    .credit-pill {
+      display: inline-block; background: rgba(16, 185, 129, 0.16); color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.45); padding: 4px 11px;
       border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 10px;
     }
 
-    /* Result Dashboard */
-    .result-section { margin: 28px 0 42px; }
+    /* Generated Output Dashboard */
+    .result-box { margin: 26px 0 42px; border-color: var(--cyan); }
     .tabs-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
     .tab-btn {
-      background: var(--bg-input); color: var(--text-secondary);
-      border: 1px solid var(--border-subtle); border-radius: 999px;
-      padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+      background: var(--bg-field); color: var(--text-muted);
+      border: 1px solid var(--border-dim); border-radius: 999px;
+      padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
-    .tab-btn.active { background: rgba(56, 189, 248, 0.18); color: var(--cyan); border-color: var(--cyan); }
-    .result-pre {
-      background: #050914; border: 1px solid var(--border-subtle); border-radius: 12px;
+    .tab-btn.active { background: rgba(0, 240, 255, 0.16); color: var(--cyan); border-color: var(--cyan); }
+    .packet-output {
+      background: #03050d; border: 1px solid var(--border-dim); border-radius: 12px;
       padding: 18px; white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 13px; line-height: 1.6; color: #e2e8f0; max-height: 520px; overflow-y: auto;
     }
-    .result-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .action-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 
-    /* Pricing Cards */
-    .pricing-section { padding: 24px 0 36px; }
-    .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
-    @media (max-width: 720px) { .pricing-grid { grid-template-columns: 1fr; } }
-    .price-card {
-      background: var(--bg-card); border: 1px solid var(--border-subtle);
-      border-radius: 18px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
+    /* Pricing Section */
+    .pricing-wrap { padding: 16px 0 34px; }
+    .pricing-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+    @media (max-width: 720px) { .pricing-cards { grid-template-columns: 1fr; } }
+    .p-card {
+      background: var(--bg-panel); border: 1px solid var(--border-dim);
+      border-radius: 18px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between;
     }
-    .price-card.featured { border-color: var(--magenta); }
-    .price-val { font-size: 32px; font-weight: 800; margin: 8px 0; color: var(--cyan); }
-    .price-list { list-style: none; margin: 12px 0 18px; color: #cbd5e1; font-size: 13.5px; }
-    .price-list li { margin-bottom: 7px; }
+    .p-card.pro { border-color: var(--magenta); box-shadow: 0 0 28px rgba(255, 42, 133, 0.14); }
+    .p-amount { font-size: 34px; font-weight: 800; margin: 8px 0; color: var(--cyan); }
+    .p-list { list-style: none; margin: 12px 0 20px; color: #cbd5e1; font-size: 13.5px; }
+    .p-list li { margin-bottom: 8px; }
 
     /* CarDesk US Ecosystem Bar (Googlebot Crawlable Links) */
-    .cd-eco-wrap {
-      max-width: 1140px;
-      margin: 26px auto 18px;
+    .cd-eco-bar {
+      margin: 24px 0 20px;
       padding: 20px 18px;
-      border: 1px solid rgba(56, 189, 248, 0.26);
-      background: rgba(12, 20, 40, 0.85);
       border-radius: 16px;
+      background: rgba(11, 17, 34, 0.9);
+      border: 1px solid rgba(0, 240, 255, 0.28);
       text-align: center;
     }
-    .cd-eco-label {
+    .cd-eco-title {
       display: block;
       font-size: 11.5px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--cyan);
-      margin-bottom: 12px;
+      margin-bottom: 13px;
     }
-    .cd-eco-grid {
+    .cd-eco-links {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
     }
-    .cd-eco-btn {
+    .cd-eco-link {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       padding: 9px 16px;
       border-radius: 999px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       text-decoration: none !important;
-      color: #e2e8f0 !important;
-      background: #091022;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      color: #f1f5f9 !important;
+      background: #070c1c;
+      border: 1px solid rgba(0, 240, 255, 0.34);
+      transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
     }
-    .cd-eco-btn:hover {
+    .cd-eco-link:hover {
       transform: translateY(-1px);
-      color: #ffffff !important;
       border-color: var(--magenta);
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.32);
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.28);
     }
-    .cd-eco-btn.cd-eco-hub {
-      border-color: rgba(232, 121, 249, 0.55);
-      background: linear-gradient(135deg, rgba(14, 165, 233, 0.18), rgba(217, 70, 239, 0.18));
+    .cd-eco-link.hub-link {
+      border-color: rgba(255, 42, 133, 0.55);
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.14), rgba(255, 42, 133, 0.16));
     }
 
     /* Footer & Modals */
     footer {
-      border-top: 1px solid var(--border-subtle);
-      padding: 26px 18px 40px; text-align: center; color: var(--text-secondary); font-size: 13px;
+      border-top: 1px solid var(--border-dim);
+      padding: 26px 20px 42px; text-align: center; color: var(--text-muted); font-size: 13px;
     }
-    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-bottom: 12px; }
+    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 12px; }
     .policy-trigger {
       background: none; border: none; color: var(--cyan); font-size: 13px;
-      font-weight: 600; cursor: pointer; text-decoration: underline;
+      font-weight: 700; cursor: pointer; text-decoration: underline;
     }
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.82);
+      position: fixed; inset: 0; background: rgba(2, 5, 15, 0.85);
       display: flex; align-items: center; justify-content: center; z-index: 60; padding: 16px;
     }
     .modal-card {
-      background: var(--bg-card); border: 1px solid var(--border-strong);
-      border-radius: 16px; max-width: 560px; width: 100%; padding: 22px; max-height: 85vh; overflow-y: auto;
+      background: #0b1122; border: 1px solid var(--border-glow);
+      border-radius: 16px; max-width: 560px; width: 100%; padding: 24px; max-height: 85vh; overflow-y: auto;
     }
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .modal-body p { margin-bottom: 10px; font-size: 13.5px; color: #cbd5e1; }
     .modal-body h4 { margin: 12px 0 4px; color: var(--cyan); font-size: 14px; }
 
     .loader-overlay {
-      position: fixed; inset: 0; background: rgba(6, 11, 25, 0.88);
+      position: fixed; inset: 0; background: rgba(5, 8, 20, 0.9);
       display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 70; gap: 12px;
     }
     .toast-container { position: fixed; bottom: 18px; right: 18px; z-index: 80; }
     .toast {
-      background: #0f172a; color: #f8fafc; border: 1px solid var(--cyan);
-      padding: 11px 16px; border-radius: 10px; font-size: 13.5px; box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+      background: #0b1122; color: #f8fafc; border: 1px solid var(--cyan);
+      padding: 12px 16px; border-radius: 10px; font-size: 13.5px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Navigation -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a href="https://ticket.cardeskus.com/" class="brand">
-        <span>🎫 CarDesk <span class="accent">US</span></span>
+  <!-- Top Navbar -->
+  <header class="cd-nav">
+    <div class="cd-nav-inner">
+      <a href="https://ticket.cardeskus.com/" class="cd-brand" aria-label="CarDesk US Home">
+        <svg width="30" height="22" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M8 26l6-14c1.8-4 5-6 9.5-6h17c4.5 0 7.7 2 9.5 6l6 14v10a3 3 0 01-3 3h-4a3 3 0 01-3-3v-2H18v2a3 3 0 01-3 3h-4a3 3 0 01-3-3V26z" stroke="#00f0ff" stroke-width="3.5"/>
+          <circle class="cd-headlight" cx="16" cy="26" r="3.5" fill="#ff2a85"/>
+          <circle class="cd-headlight" cx="48" cy="26" r="3.5" fill="#ff2a85"/>
+        </svg>
+        <span>CarDesk <span class="cd-brand-us">US</span></span>
       </a>
-      <nav class="nav-links" aria-label="Primary Navigation">
+
+      <nav class="cd-nav-links" aria-label="Primary Navigation">
         <a href="./checker.html">Free 30-Sec Checker</a>
         <a href="#builder">Appeal Builder</a>
         <a href="#pricing">Pricing</a>
-        <a href="https://www.cardeskus.com/">All 5 Tools Hub</a>
-        <button id="installAppBtn" type="button" class="nav-cta hidden">Install App</button>
+        <a href="https://www.cardeskus.com/">All 5 Tools</a>
+        <button id="installAppBtn" type="button" class="cd-nav-pill hidden">Install App</button>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <!-- Hero Section -->
-    <section class="hero">
-      <span class="hero-badge">All 50 U.S. States + Washington, D.C. • AI Self-Help Drafting</span>
-      <h1>Contest Unfair U.S. <span class="grad">Parking &amp; Camera Tickets</span> Before You Pay</h1>
-      <p>
-        Paying blindly admits guilt. Audit your citation for clerical errors, check your strict 7–30 day city appeal deadline, and generate a custom, city-ready appeal letter + step-by-step filing playbook in under 3 minutes.
+  <main class="wrap">
+    <!-- 2-Second Crystal Clear Hero -->
+    <section class="cd-hero">
+      <div class="cd-kicker">
+        <span class="cd-kicker-dot"></span>
+        <span>ALL 50 U.S. STATES + WASHINGTON, D.C. • AI TICKET APPEAL ENGINE</span>
+      </div>
+      <h1>Beat Unfair U.S. <span class="cd-grad-text">Parking &amp; Camera Tickets</span></h1>
+      <p class="cd-hero-sub">
+        Paying blindly admits guilt. Check your dismissal odds free in 30 seconds—or audit citation errors and generate a city-ready appeal packet before your 7–30 day deadline expires.
       </p>
-      <div class="hero-actions">
-        <a href="#builder" class="btn-primary">Build My Appeal Packet →</a>
-        <a href="./checker.html" class="btn-secondary">Run Free 30-Sec Dismissal Check</a>
+      <div class="cd-trust-pills">
+        <span class="cd-trust-pill"><i>●</i> Free 30-Sec Dismissal Check</span>
+        <span class="cd-trust-pill"><i>●</i> AI Citation Error Audit</span>
+        <span class="cd-trust-pill"><i>●</i> 7-Day Refund Guarantee</span>
+      </div>
+      <div class="cd-hero-cta-row">
+        <a href="#builder" class="btn-vice">Build My Appeal Packet →</a>
+        <a href="./checker.html" class="btn-glass">Run Free 30-Sec Checker</a>
       </div>
     </section>
 
-    <!-- Main Appeal Packet Builder -->
-    <section id="builder" class="workspace">
-      <!-- Left Column: Ticket Inputs -->
-      <div class="card">
-        <h2>1. Enter Your Citation &amp; Dispute Details</h2>
-        <p class="card-sub">Select your U.S. jurisdiction and citation type to load local filing rules and deadlines.</p>
+    <!-- Main Appeal Packet Command Center -->
+    <section id="builder" class="cd-grid">
+      <!-- Left: Citation Input Panel -->
+      <div class="cd-panel">
+        <span class="cd-step-tag">Step 1 • Jurisdiction &amp; Citation Audit</span>
+        <h2>Enter Your Ticket Details</h2>
+        <p class="cd-panel-desc">Pick your U.S. state and violation type to load local municipal deadlines and dismissal rules.</p>
 
-        <div class="form-group">
-          <label>Citation Type</label>
-          <div class="pill-row">
+        <div class="f-group">
+          <label>Select Violation Type</label>
+          <div class="pill-group">
             <button type="button" class="type-pill active" data-type="Parking Meter / Expired">Parking Meter / Expired</button>
             <button type="button" class="type-pill" data-type="Street Sweeping">Street Sweeping</button>
             <button type="button" class="type-pill" data-type="No Parking Sign">No Parking / Curb Sign</button>
@@ -372,23 +461,23 @@
           </div>
         </div>
 
-        <div class="form-grid">
-          <div class="form-group">
+        <div class="f-row">
+          <div class="f-group">
             <label for="stateSelect">U.S. State / Washington, D.C. *</label>
             <select id="stateSelect">
               <option value="">-- Select Your US State / D.C. --</option>
             </select>
           </div>
-          <div class="form-group">
+          <div class="f-group">
             <label for="cityInput">City / Municipality *</label>
             <input type="text" id="cityInput" placeholder="e.g., New York, Chicago, Los Angeles" />
           </div>
         </div>
 
-        <!-- Live State Intelligence -->
-        <div id="stateInsightBox" class="insight-box hidden">
-          <strong id="stateInsightTitle">State Local Appeal Intelligence</strong>
-          <div class="insight-pills">
+        <!-- Dynamic State Appeal Intelligence -->
+        <div id="stateInsightBox" class="intel-card hidden">
+          <strong id="stateInsightTitle" style="color:var(--cyan);">State Local Appeal Intelligence</strong>
+          <div class="intel-badges">
             <span id="stateDeadlinePill">Deadline: 15–30 days</span>
             <span id="stateRatePill">Est. Win Rate: ~40%</span>
             <span id="statePointsPill">0 DMV Points</span>
@@ -396,8 +485,8 @@
           <p id="stateInsightTip" style="font-size: 13px; color: #cbd5e1;"></p>
         </div>
 
-        <div class="form-group">
-          <label for="reasonSelect">Primary Ground for Dispute *</label>
+        <div class="f-group">
+          <label for="reasonSelect">Primary Ground for Dismissal *</label>
           <select id="reasonSelect">
             <option value="">-- Select Primary Dispute Reason --</option>
             <option value="Missing, Obstructed, or Conflicting Signage">Missing, Obstructed, or Conflicting Signage</option>
@@ -409,59 +498,59 @@
           </select>
         </div>
 
-        <div class="form-grid">
-          <div class="form-group">
+        <div class="f-row">
+          <div class="f-group">
             <label for="citationNumberInput">Citation / Notice Number</label>
             <input type="text" id="citationNumberInput" placeholder="e.g., 904827165" />
           </div>
-          <div class="form-group">
+          <div class="f-group">
             <label for="ticketDateInput">Date of Violation</label>
             <input type="date" id="ticketDateInput" />
           </div>
-          <div class="form-group">
+          <div class="f-group">
             <label for="fineAmountInput">Fine Amount ($ USD)</label>
             <input type="number" id="fineAmountInput" placeholder="e.g., 65" min="1" />
           </div>
-          <div class="form-group">
+          <div class="f-group">
             <label for="plateNumberInput">License Plate Number</label>
             <input type="text" id="plateNumberInput" placeholder="e.g., ABC1234" />
           </div>
-          <div class="form-group">
+          <div class="f-group">
             <label for="vehicleInfoInput">Vehicle Make / Model / Color</label>
             <input type="text" id="vehicleInfoInput" placeholder="e.g., Silver Honda Civic" />
           </div>
-          <div class="form-group">
+          <div class="f-group">
             <label for="locationInput">Cited Street Address / Block</label>
             <input type="text" id="locationInput" placeholder="e.g., 400 Block W Madison St" />
           </div>
         </div>
 
-        <div class="form-group">
+        <div class="f-group">
           <label for="storyInput">What Happened? (Brief Factual Details)</label>
-          <textarea id="storyInput" rows="3" placeholder="Describe missing/blocked signs, active ParkMobile session, wrong vehicle make, or camera issue..."></textarea>
+          <textarea id="storyInput" rows="3" placeholder="Describe blocked/missing signs, active ParkMobile/ParkNYC receipt, wrong vehicle make, or camera issue..."></textarea>
         </div>
 
         <!-- Ticket Photo Upload -->
-        <div class="form-group">
-          <label>Optional: Upload Ticket Photo for AI Clerical Error Audit</label>
-          <div id="uploadZone" class="upload-zone">
-            <p style="font-size: 13.5px; font-weight: 600;">📷 Click or Drag &amp; Drop Ticket Photo (JPG / PNG / HEIC)</p>
-            <p style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">AI scans plate, state, make, timestamp &amp; meter fields for technical errors</p>
+        <div class="f-group">
+          <label>Optional: Upload Ticket Photo for AI Clerical Error Scan</label>
+          <div id="uploadZone" class="upload-box">
+            <p style="font-size: 13.5px; font-weight: 700;">📷 Tap to Upload or Drag &amp; Drop Citation Photo</p>
+            <p style="font-size: 12px; color: var(--text-muted); margin-top: 3px;">AI audits plate digit, state, vehicle make, AM/PM timestamp &amp; meter ID</p>
             <input type="file" id="ticketPhotoInput" accept="image/*" class="hidden" />
-            <div id="photoPreviewWrap" class="photo-preview hidden">
+            <div id="photoPreviewWrap" class="photo-bar hidden">
               <div style="display:flex; align-items:center; gap:10px;">
                 <img id="photoThumb" alt="Uploaded citation preview" />
                 <span id="photoFilename" style="font-size: 12.5px;">ticket.jpg</span>
               </div>
-              <button type="button" id="removePhotoBtn" class="btn-secondary" style="padding:5px 10px; font-size:12px;">Remove</button>
+              <button type="button" id="removePhotoBtn" class="btn-glass" style="padding:5px 10px; font-size:12px;">Remove</button>
             </div>
           </div>
         </div>
 
-        <!-- 4 Included Packet Modules -->
-        <div class="form-group">
+        <!-- Included Packet Modules -->
+        <div class="f-group">
           <label>Included Action Modules in Your Packet</label>
-          <div class="addons-grid">
+          <div class="modules-grid">
             <label class="addon-card selected">
               <input type="checkbox" id="addonPhotoAudit" checked />
               <span><strong>AI Ticket Error Audit</strong><br/>Clerical &amp; technical flaw checklist</span>
@@ -481,100 +570,101 @@
           </div>
         </div>
 
-        <div class="form-grid">
-          <div class="form-group">
+        <div class="f-row">
+          <div class="f-group">
             <label for="driverNameInput">Your Full Name (For Official Letter) *</label>
             <input type="text" id="driverNameInput" placeholder="e.g., Jordan Taylor" />
           </div>
-          <div class="form-group">
-            <label for="driverEmailInput">Email Address (For Packet Delivery) *</label>
+          <div class="f-group">
+            <label for="driverEmailInput">Email Address (Packet Delivery) *</label>
             <input type="email" id="driverEmailInput" placeholder="you@example.com" />
           </div>
         </div>
       </div>
 
-      <!-- Right Column: Readiness, Free Pre-Check & Checkout -->
-      <aside class="card">
-        <h2>2. Case Readiness &amp; Packet Checkout</h2>
-        <p class="card-sub">Run a free instant check first or unlock your full custom appeal packet.</p>
+      <!-- Right: Case Readiness & Live Dodo Checkout -->
+      <aside class="cd-panel cd-panel-sticky">
+        <span class="cd-step-tag">Step 2 • Instant Audit &amp; Unlock</span>
+        <h2>Case Readiness &amp; Packet</h2>
+        <p class="cd-panel-desc">Run a free instant pre-check first or unlock your full appeal packet.</p>
 
-        <div class="meter-wrap">
-          <div class="meter-head">
+        <div class="meter-box">
+          <div class="meter-top">
             <span>Appeal Packet Strength</span>
             <span id="readinessScore" style="color: var(--cyan);">20% Ready</span>
           </div>
-          <div class="meter-track">
-            <div id="readinessBar" class="meter-fill"></div>
+          <div class="meter-rail">
+            <div id="readinessBar" class="meter-bar"></div>
           </div>
         </div>
 
-        <div id="creditBadge" class="credit-badge hidden">Bundle Credits Active: 0 left</div>
+        <div id="creditBadge" class="credit-pill hidden">Bundle Credits Active: 0 left</div>
 
-        <div class="pack-switcher">
+        <div class="pack-grid">
           <button type="button" class="pack-option active" data-pack="single">
             <strong>1-Ticket Pack — $9.99</strong>
-            <span>One-time • Complete packet</span>
+            <span>One-time • Full packet</span>
           </button>
           <button type="button" class="pack-option" data-pack="bundle">
             <strong>3-Ticket Bundle — $14.99</strong>
-            <span>Best value • 3 full packets</span>
+            <span>Save 50% • 3 credits</span>
           </button>
         </div>
 
-        <div style="display:flex; justify-content:space-between; align-items:center; padding:12px; background:var(--bg-input); border-radius:10px; margin-bottom:14px;">
+        <div class="price-banner">
           <span id="selectedPackSummary" style="font-weight:700; font-size:14px;">1-Ticket Appeal Pack</span>
-          <span id="selectedPriceDisplay" style="font-weight:800; font-size:18px; color:var(--cyan);">$9.99</span>
+          <span id="selectedPriceDisplay" style="font-weight:800; font-size:20px; color:var(--cyan);">$9.99</span>
         </div>
 
-        <button type="button" id="preCheckBtn" class="btn-secondary" style="width:100%; margin-bottom:10px;">
+        <button type="button" id="preCheckBtn" class="btn-glass" style="width:100%; margin-bottom:10px;">
           ⚡ Run Free Instant Pre-Check First
         </button>
 
-        <div id="preCheckBox" class="precheck-box hidden">
+        <div id="preCheckBox" class="precheck-panel hidden">
           <div id="preCheckContent"></div>
         </div>
 
-        <button type="button" id="unlockBtn" class="btn-primary" style="width:100%; margin-top:4px;">
+        <button type="button" id="unlockBtn" class="btn-vice" style="width:100%; margin-top:4px;">
           Unlock Full Appeal Packet — $9.99
         </button>
 
-        <p style="font-size: 12px; color: var(--text-secondary); margin-top: 12px; text-align: center;">
-          🔒 Secure checkout via Dodo Payments (Card, Apple Pay, Google Pay) • 7-Day No-Questions-Asked Refund Policy
+        <p style="font-size: 12px; color: var(--text-muted); margin-top: 12px; text-align: center;">
+          🔒 Secure checkout via Dodo Payments (Card, Apple Pay, Google Pay) • 7-Day Refund Policy
         </p>
       </aside>
     </section>
 
     <!-- Generated Packet Result Dashboard -->
-    <section id="resultSection" class="card result-section hidden">
+    <section id="resultSection" class="cd-panel result-box hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <h2>Your Custom U.S. Ticket Appeal Packet</h2>
         <span id="resultMeta" style="font-size:13px; color:var(--cyan); font-weight:700;"></span>
       </div>
-      <p id="emailStatusNote" class="precheck-box hidden" style="margin-top:10px;"></p>
+      <p id="emailStatusNote" class="precheck-panel hidden" style="margin-top:10px;"></p>
 
       <div id="resultTabs" class="tabs-bar"></div>
-      <pre id="resultOutput" class="result-pre"></pre>
+      <pre id="resultOutput" class="packet-output"></pre>
 
-      <div class="result-actions">
-        <button type="button" id="copyTabBtn" class="btn-secondary">Copy Current Tab</button>
-        <button type="button" id="copyAllBtn" class="btn-primary">Copy Complete Packet</button>
-        <button type="button" id="downloadTxtBtn" class="btn-secondary">Download .TXT</button>
-        <button type="button" id="printPdfBtn" class="btn-secondary">Print / Save PDF</button>
+      <div class="action-bar">
+        <button type="button" id="copyTabBtn" class="btn-glass">Copy Current Tab</button>
+        <button type="button" id="copyAllBtn" class="btn-vice">Copy Complete Packet</button>
+        <button type="button" id="downloadTxtBtn" class="btn-glass">Download .TXT</button>
+        <button type="button" id="printPdfBtn" class="btn-glass">Print / Save PDF</button>
       </div>
     </section>
 
-    <!-- Simple One-Time Pricing -->
-    <section id="pricing" class="pricing-section">
-      <h2 style="text-align:center; font-size:26px;">Simple One-Time Pricing — No Subscriptions</h2>
-      <p style="text-align:center; color:var(--text-secondary); font-size:14.5px; margin-top:6px;">
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing-wrap">
+      <h2 style="text-align:center; font-size:28px; font-weight:800;">One-Time Pricing — Zero Subscriptions</h2>
+      <p style="text-align:center; color:var(--text-muted); font-size:14.5px; margin-top:6px;">
         Save $65–$250+ on unfair citations without paying $200+ for a traffic attorney.
       </p>
-      <div class="pricing-grid">
-        <div class="price-card">
+      <div class="pricing-cards">
+        <div class="p-card">
           <div>
             <strong>1-Ticket Appeal Pack</strong>
-            <div class="price-val">$9.99</div>
-            <ul class="price-list">
+            <div class="p-amount">$9.99</div>
+            <ul class="p-list">
               <li>✓ Custom Formal City Appeal Letter</li>
               <li>✓ Step-by-Step Municipal Portal Filing Guide</li>
               <li>✓ AI Ticket Photo Error &amp; Technical Audit</li>
@@ -582,50 +672,50 @@
               <li>✓ Plan B Second-Stage Rejection Escalation Script</li>
             </ul>
           </div>
-          <button type="button" class="btn-secondary select-pack-cta" data-pack="single" style="width:100%;">
+          <button type="button" class="btn-glass select-pack-cta" data-pack="single" style="width:100%;">
             Select 1-Ticket Pack ($9.99)
           </button>
         </div>
 
-        <div class="price-card featured">
+        <div class="p-card pro">
           <div>
-            <strong>3-Ticket Bundle Pass (Save 50%)</strong>
-            <div class="price-val">$14.99</div>
-            <ul class="price-list">
-              <li>✓ 3 Full Ticket Appeal Credits (Use Anytime)</li>
+            <strong>3-Ticket Bundle Pass (Best Value)</strong>
+            <div class="p-amount">$14.99</div>
+            <ul class="p-list">
+              <li>✓ 3 Full Ticket Appeal Credits (Never Expire)</li>
               <li>✓ Ideal for Multi-Car Households &amp; City Commuters</li>
               <li>✓ All 50 U.S. States + Washington, D.C. Covered</li>
               <li>✓ Instant Email + On-Screen Packet Delivery</li>
               <li>✓ 7-Day No-Questions-Asked Refund Guarantee</li>
             </ul>
           </div>
-          <button type="button" class="btn-primary select-pack-cta" data-pack="bundle" style="width:100%;">
+          <button type="button" class="btn-vice select-pack-cta" data-pack="bundle" style="width:100%;">
             Select 3-Ticket Bundle ($14.99)
           </button>
         </div>
       </div>
     </section>
 
-    <!-- CarDesk US Ecosystem Bar (Googlebot Crawlable Links) -->
-    <nav class="cd-eco-wrap" aria-label="CarDesk US Driver Tools Ecosystem">
-      <span class="cd-eco-label">CarDesk US Ecosystem • Free &amp; AI Tools for All 50 U.S. States + D.C.</span>
-      <div class="cd-eco-grid">
-        <a class="cd-eco-btn cd-eco-hub" href="https://www.cardeskus.com/" title="CarDesk US Master Hub — All 5 AI Driver Tools">
+    <!-- CarDesk US Ecosystem Bar (Googlebot Crawlable <a href> Links) -->
+    <nav class="cd-eco-bar" aria-label="CarDesk US Driver Tools Ecosystem">
+      <span class="cd-eco-title">CarDesk US Ecosystem • Explore All 5 U.S. Driver AI Tools</span>
+      <div class="cd-eco-links">
+        <a class="cd-eco-link hub-link" href="https://www.cardeskus.com/" title="CarDesk US Master Hub — All 5 AI Driver Tools">
           🚘 CarDesk US Hub
         </a>
-        <a class="cd-eco-btn" href="https://ticket.cardeskus.com/" title="Ticket AI — US Parking &amp; Speed/Red-Light Camera Ticket Appeal">
+        <a class="cd-eco-link" href="https://ticket.cardeskus.com/" title="Ticket AI — U.S. Parking &amp; Speed/Red-Light Camera Ticket Appeal">
           🎫 Ticket AI
         </a>
-        <a class="cd-eco-btn" href="https://buyercheck.cardeskus.com/" title="BuyerCheck — Used Car Listing Scam Audit &amp; NHTSA VIN Check">
+        <a class="cd-eco-link" href="https://buyercheck.cardeskus.com/" title="BuyerCheck — Used Car Listing Scam Audit &amp; NHTSA VIN Check">
           🔍 BuyerCheck
         </a>
-        <a class="cd-eco-btn" href="https://obdchecker.cardeskus.com/" title="OBD Checker — Dashboard Warning Light &amp; OBD-II Code Decoder">
+        <a class="cd-eco-link" href="https://obdchecker.cardeskus.com/" title="OBD Checker — Dashboard Warning Light &amp; OBD-II Code Decoder">
           🛠️ OBD Checker
         </a>
-        <a class="cd-eco-btn" href="https://scamcheck.cardeskus.com/" title="ScamCheck — Spot Fake Toll Texts &amp; DMV Notices in 2 Seconds">
+        <a class="cd-eco-link" href="https://scamcheck.cardeskus.com/" title="ScamCheck — Spot Fake Toll Texts &amp; DMV Notices in 2 Seconds">
           🛡️ ScamCheck
         </a>
-        <a class="cd-eco-btn" href="https://gas.cardeskus.com/" title="Gas Tracker — AI Gas Receipt Scanner, MPG &amp; IRS Mileage Log">
+        <a class="cd-eco-link" href="https://gas.cardeskus.com/" title="Gas Tracker — AI Gas Receipt Scanner, MPG &amp; IRS Mileage Log">
           ⛽ Gas Tracker
         </a>
       </div>
@@ -652,8 +742,8 @@
   <div id="policyModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-head">
-        <h3 id="modalTitle" style="font-size:18px;">Policy</h3>
-        <button type="button" id="modalCloseBtn" class="btn-secondary" style="padding:5px 12px;">✕</button>
+        <h3 id="modalTitle" style="font-size:18px; color:var(--cyan);">Policy</h3>
+        <button type="button" id="modalCloseBtn" class="btn-glass" style="padding:5px 12px;">✕</button>
       </div>
       <div id="modalBody" class="modal-body"></div>
     </div>
@@ -661,7 +751,7 @@
 
   <!-- Loader Overlay -->
   <div id="loaderOverlay" class="loader-overlay hidden">
-    <div style="font-size:28px;">⚙️</div>
+    <div style="font-size:30px;">⚙️</div>
     <p id="loaderText" style="font-weight:700; color:var(--cyan);">Building your appeal packet...</p>
   </div>
 
@@ -671,18 +761,59 @@
   <!-- Scripts -->
   <script src="./states.js"></script>
   <script>
-    // Fallback if states file is named states-data.js or not yet loaded
     if (!Array.isArray(window.US_STATES_DATA) || window.US_STATES_DATA.length === 0) {
       window.US_STATES_DATA = [
+        { code: "AL", name: "Alabama", deadline: "14–30 days", dismissalRate: "34%–44%", pointsRisk: "Parking: 0 DMV points", tip: "Verify municipal court code and clear curb signage visibility." },
+        { code: "AK", name: "Alaska", deadline: "15–30 days", dismissalRate: "35%–45%", pointsRisk: "Parking: 0 DMV points", tip: "Check Anchorage or local municipal parking authority review deadlines." },
+        { code: "AZ", name: "Arizona", deadline: "15–30 days", dismissalRate: "37%–48%", pointsRisk: "Parking: 0 points", tip: "For camera notices, verify service rules and clear driver identification." },
+        { code: "AR", name: "Arkansas", deadline: "15–30 days", dismissalRate: "34%–43%", pointsRisk: "Parking: 0 points", tip: "Audit vehicle make, plate number, and exact street block on the citation." },
         { code: "CA", name: "California", deadline: "21 calendar days", dismissalRate: "38%–48%", pointsRisk: "Parking: 0 DMV points", tip: "Under CVC § 40202, missing make, color, or meter/location errors invalidate parking citations." },
+        { code: "CO", name: "Colorado", deadline: "20–30 days", dismissalRate: "37%–47%", pointsRisk: "Parking: 0 points", tip: "Denver and Boulder offer online administrative review with timestamped photo uploads." },
+        { code: "CT", name: "Connecticut", deadline: "15–30 days", dismissalRate: "36%–46%", pointsRisk: "Parking: 0 points", tip: "Submit meter receipts or obstructed sign photos before late penalties attach." },
+        { code: "DE", name: "Delaware", deadline: "15–30 days", dismissalRate: "35%–45%", pointsRisk: "Parking: 0 points", tip: "Confirm exact meter zone ID and posted restriction hours." },
         { code: "DC", name: "Washington, D.C.", deadline: "30 calendar days", dismissalRate: "40%–52%", pointsRisk: "Parking/Camera: 0 points", tip: "DC DMV allows online adjudication with photo exhibits within 30 days without late penalty." },
         { code: "FL", name: "Florida", deadline: "30 calendar days", dismissalRate: "35%–45%", pointsRisk: "Parking/Camera: 0 points", tip: "Verify municipal ordinance compliance and clear signage visibility." },
+        { code: "GA", name: "Georgia", deadline: "14–30 days", dismissalRate: "36%–46%", pointsRisk: "Parking: 0 points", tip: "Check ATLPlus or local municipal court contest instructions printed on the back." },
+        { code: "HI", name: "Hawaii", deadline: "21 calendar days", dismissalRate: "36%–46%", pointsRisk: "Parking: 0 points", tip: "Submit a written statement and exhibit photos to the District Court Traffic Violations Bureau." },
+        { code: "ID", name: "Idaho", deadline: "15–30 days", dismissalRate: "35%–44%", pointsRisk: "Parking: 0 points", tip: "Verify meter malfunction logs or sign visibility at the cited block." },
         { code: "IL", name: "Illinois", deadline: "7–21 days (7 days Chicago)", dismissalRate: "42%–55%", pointsRisk: "Parking/Camera: 0 points", tip: "Chicago Municipal Code § 9-100-060 recognizes 7 statutory defenses including wrong plate/make and missing signs." },
-        { code: "MA", name: "Massachusetts", deadline: "21 calendar days", dismissalRate: "38%–47%", pointsRisk: "Parking: 0 points", tip: "Request a written or virtual hearing within 21 days to freeze late penalties." },
+        { code: "IN", name: "Indiana", deadline: "15–30 days", dismissalRate: "35%–45%", pointsRisk: "Parking: 0 points", tip: "Audit plate state, vehicle make, and exact meter/curb zone details." },
+        { code: "IA", name: "Iowa", deadline: "15–30 days", dismissalRate: "35%–44%", pointsRisk: "Parking: 0 points", tip: "Submit mobile parking app receipts showing active session overlap." },
+        { code: "KS", name: "Kansas", deadline: "14–30 days", dismissalRate: "34%–44%", pointsRisk: "Parking: 0 points", tip: "Verify municipal ordinance number and posted time-limit signage." },
+        { code: "KY", name: "Kentucky", deadline: "14–30 days", dismissalRate: "35%–45%", pointsRisk: "Parking: 0 points", tip: "Louisville PARC and Lexington allow online citation appeals with photo proof." },
+        { code: "LA", name: "Louisiana", deadline: "15–30 days", dismissalRate: "36%–47%", pointsRisk: "Parking: 0 points", tip: "Document faded curb paint or missing restriction signs with wide and close-up photos." },
+        { code: "ME", name: "Maine", deadline: "15–30 days", dismissalRate: "35%–45%", pointsRisk: "Parking: 0 points", tip: "Verify winter ban signage visibility and exact block address." },
+        { code: "MD", name: "Maryland", deadline: "15–30 days", dismissalRate: "38%–48%", pointsRisk: "Parking/Camera: 0 points", tip: "Request a court trial or administrative review prior to the 30-day deadline." },
+        { code: "MA", name: "Massachusetts", deadline: "21 calendar days", dismissalRate: "38%–47%", pointsRisk: "Parking: 0 DMV points", tip: "Request a written or virtual hearing within 21 days to freeze late penalties." },
+        { code: "MI", name: "Michigan", deadline: "14–21 days", dismissalRate: "36%–46%", pointsRisk: "Parking: 0 points", tip: "Detroit and Ann Arbor offer online dispute portals for meter and sign errors." },
+        { code: "MN", name: "Minnesota", deadline: "15–30 days", dismissalRate: "36%–46%", pointsRisk: "Parking: 0 points", tip: "Verify snow-emergency route notice and exact street address." },
+        { code: "MS", name: "Mississippi", deadline: "15–30 days", dismissalRate: "34%–43%", pointsRisk: "Parking: 0 points", tip: "Audit citation for missing officer ID, wrong plate state, or inaccurate date/time." },
+        { code: "MO", name: "Missouri", deadline: "15–30 days", dismissalRate: "35%–45%", pointsRisk: "Parking: 0 points", tip: "St. Louis and Kansas City allow online administrative review with supporting exhibits." },
+        { code: "MT", name: "Montana", deadline: "15–30 days", dismissalRate: "35%–44%", pointsRisk: "Parking: 0 points", tip: "Submit meter receipt or photo proof of broken kiosk screen." },
+        { code: "NE", name: "Nebraska", deadline: "15–30 days", dismissalRate: "35%–44%", pointsRisk: "Parking: 0 points", tip: "Verify ParkOmaha / municipal app zone ID and timestamp overlap." },
+        { code: "NV", name: "Nevada", deadline: "15–30 days", dismissalRate: "36%–46%", pointsRisk: "Parking: 0 points", tip: "Las Vegas and Reno provide online parking citation dispute portals." },
+        { code: "NH", name: "New Hampshire", deadline: "15–30 days", dismissalRate: "35%–45%", pointsRisk: "Parking: 0 points", tip: "Check local city clerk appeal deadline and attach clear sign photos." },
+        { code: "NJ", name: "New Jersey", deadline: "14–30 days", dismissalRate: "37%–48%", pointsRisk: "Parking: 0 points", tip: "Use NJMCDirect or municipal court dispute options before the appearance date." },
+        { code: "NM", name: "New Mexico", deadline: "15–30 days", dismissalRate: "35%–45%", pointsRisk: "Parking: 0 points", tip: "Verify exact meter ID and posted enforcement hours." },
         { code: "NY", name: "New York", deadline: "30 calendar days", dismissalRate: "41%–54%", pointsRisk: "Parking/Camera: 0 points", tip: "Under NYC VTL § 238, any missing or misdescribed required element on the summons requires dismissal." },
-        { code: "PA", name: "Pennsylvania", deadline: "15 days (Philadelphia)", dismissalRate: "36%–46%", pointsRisk: "Parking/Camera: 0 points", tip: "Submit timestamped wide and close-up sign photos via the municipal portal within 15 days." },
-        { code: "TX", name: "Texas", deadline: "15–30 calendar days", dismissalRate: "37%–48%", pointsRisk: "Parking: 0 points", tip: "Check exact block address, meter ID, and municipal ordinance code on the citation." },
-        { code: "WA", name: "Washington", deadline: "15 calendar days", dismissalRate: "39%–50%", pointsRisk: "Parking/Camera: 0 points", tip: "Request a mitigation or contested hearing within 15 days of issuance." }
+        { code: "NC", name: "North Carolina", deadline: "15–30 days", dismissalRate: "36%–46%", pointsRisk: "Parking: 0 points", tip: "Charlotte and Raleigh allow online appeals with photo and receipt uploads." },
+        { code: "ND", name: "North Dakota", deadline: "14–30 days", dismissalRate: "34%–43%", pointsRisk: "Parking: 0 points", tip: "Check municipal court review instructions on the back of the citation." },
+        { code: "OH", name: "Ohio", deadline: "14–30 days", dismissalRate: "37%–47%", pointsRisk: "Parking/Camera: 0 points", tip: "Columbus, Cleveland, and Cincinnati offer online administrative hearings." },
+        { code: "OK", name: "Oklahoma", deadline: "15–30 days", dismissalRate: "35%–44%", pointsRisk: "Parking: 0 points", tip: "Audit vehicle make, plate number, and exact street location." },
+        { code: "OR", name: "Oregon", deadline: "14–30 days", dismissalRate: "37%–47%", pointsRisk: "Parking: 0 points", tip: "Portland allows written contest by mail or online with photo evidence." },
+        { code: "PA", name: "Pennsylvania", deadline: "15 days (Philadelphia)", dismissalRate: "36%–46%", pointsRisk: "Parking/Camera: 0 points", tip: "Submit timestamped wide and close-up sign photos via the PPA/municipal portal within 15 days." },
+        { code: "RI", name: "Rhode Island", deadline: "14–30 days", dismissalRate: "35%–45%", pointsRisk: "Parking: 0 points", tip: "Verify Providence municipal court hearing date and sign visibility." },
+        { code: "SC", name: "South Carolina", deadline: "15–30 days", dismissalRate: "35%–45%", pointsRisk: "Parking: 0 points", tip: "Charleston and Columbia accept online photo and receipt evidence for meter disputes." },
+        { code: "SD", name: "South Dakota", deadline: "14–30 days", dismissalRate: "34%–43%", pointsRisk: "Parking: 0 points", tip: "Confirm posted sign hours and exact block location." },
+        { code: "TN", name: "Tennessee", deadline: "15–30 days", dismissalRate: "36%–46%", pointsRisk: "Parking: 0 points", tip: "Nashville and Memphis provide online parking citation dispute portals." },
+        { code: "TX", name: "Texas", deadline: "15–30 days", dismissalRate: "37%–48%", pointsRisk: "Parking/Camera: 0 points", tip: "Check exact block address, meter ID, and municipal ordinance code on the citation." },
+        { code: "UT", name: "Utah", deadline: "14–30 days", dismissalRate: "36%–46%", pointsRisk: "Parking: 0 points", tip: "Salt Lake City offers online administrative review within 14–20 days." },
+        { code: "VT", name: "Vermont", deadline: "15–30 days", dismissalRate: "35%–45%", pointsRisk: "Parking: 0 points", tip: "Submit ParkMobile receipt or broken meter proof before late fees apply." },
+        { code: "VA", name: "Virginia", deadline: "15–30 days", dismissalRate: "37%–47%", pointsRisk: "Parking: 0 points", tip: "Arlington, Alexandria, and Richmond allow online citation contests with exhibits." },
+        { code: "WA", name: "Washington", deadline: "15 calendar days", dismissalRate: "39%–50%", pointsRisk: "Parking/Camera: 0 points", tip: "Request a mitigation or contested hearing within 15 days of issuance." },
+        { code: "WV", name: "West Virginia", deadline: "15–30 days", dismissalRate: "34%–43%", pointsRisk: "Parking: 0 points", tip: "Audit citation entries against vehicle registration for clerical errors." },
+        { code: "WI", name: "Wisconsin", deadline: "14–28 days", dismissalRate: "36%–46%", pointsRisk: "Parking: 0 points", tip: "Milwaukee and Madison allow online parking citation review with photo proof." },
+        { code: "WY", name: "Wyoming", deadline: "15–30 days", dismissalRate: "34%–43%", pointsRisk: "Parking: 0 points", tip: "Verify exact violation code and posted restriction sign visibility." }
       ];
     }
   </script>
